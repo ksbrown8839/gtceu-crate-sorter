@@ -1,0 +1,24 @@
+# Gradle
+.gradle/
+build/
+out/
+
+# IDEs
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# Forge run directories
+run/
+run-data/
+logs/
+
+# Local test servers and downloaded dependencies
+.arclight-test/
+libs/
+
+# OS files
+.DS_Store
+Thumbs.db
