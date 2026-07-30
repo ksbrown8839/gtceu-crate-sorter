@@ -73,6 +73,26 @@ class ConsolidatingSortPlanTest {
                 EntryValue::sameKind));
     }
 
+    @Test
+    void preservesCallerSuppliedOrderWhileConsolidating() {
+        List<EntryValue> input = List.of(
+                new EntryValue("test:third", "", 20),
+                new EntryValue("test:first", "", 32),
+                new EntryValue("test:first", "", 40),
+                new EntryValue("test:second", "", 10));
+
+        List<ConsolidatingSortPlan.Entry<EntryValue>> result = ConsolidatingSortPlan.createPresorted(
+                entries(input, 64),
+                5,
+                slot -> 64,
+                EntryValue::sameKind);
+
+        assertEntry(result.get(0), "test:third", "", 20);
+        assertEntry(result.get(1), "test:first", "", 64);
+        assertEntry(result.get(2), "test:first", "", 8);
+        assertEntry(result.get(3), "test:second", "", 10);
+    }
+
     private static List<ConsolidatingSortPlan.Entry<EntryValue>> plan(List<EntryValue> input, int slots) {
         return ConsolidatingSortPlan.create(entries(input, 64), slots, slot -> 64, EntryValue::sameKind);
     }
