@@ -12,7 +12,7 @@ import java.util.Optional;
 @SuppressWarnings("removal")
 public final class CrateSorterNetwork {
 
-    private static final String PROTOCOL_VERSION = "1";
+    private static final String PROTOCOL_VERSION = "2";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(GregTechCrateSorter.MOD_ID, "main"),
             () -> PROTOCOL_VERSION,

@@ -14,7 +14,16 @@ final class ConsolidatingSortPlan {
                                      BiPredicate<T, T> canMerge) {
         List<Entry<T>> sorted = new ArrayList<>(input);
         sorted.sort(Comparator.comparing(Entry<T>::primaryKey).thenComparing(Entry<T>::secondaryKey));
+        return pack(sorted, slotCount, slotLimit, canMerge);
+    }
 
+    static <T> List<Entry<T>> createPresorted(List<Entry<T>> input, int slotCount, IntUnaryOperator slotLimit,
+                                              BiPredicate<T, T> canMerge) {
+        return pack(new ArrayList<>(input), slotCount, slotLimit, canMerge);
+    }
+
+    private static <T> List<Entry<T>> pack(List<Entry<T>> sorted, int slotCount, IntUnaryOperator slotLimit,
+                                           BiPredicate<T, T> canMerge) {
         List<Entry<T>> packed = new ArrayList<>();
         for (Entry<T> source : sorted) {
             if (source.count() <= 0 || source.maximumStackSize() <= 0) {

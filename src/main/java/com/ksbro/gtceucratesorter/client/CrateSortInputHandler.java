@@ -40,7 +40,11 @@ public final class CrateSortInputHandler {
             return;
         }
 
-        CrateSorterNetwork.sendToServer(new SortCratePacket(screen.getMenu().containerId, crate.getPos()));
+        int[] slotOrder = ClientItemOrder.orderedNonEmptySlots(crate.inventory.storage);
+        CrateSorterNetwork.sendToServer(new SortCratePacket(
+                screen.getMenu().containerId,
+                crate.getPos(),
+                slotOrder));
         event.setCanceled(true);
     }
 }

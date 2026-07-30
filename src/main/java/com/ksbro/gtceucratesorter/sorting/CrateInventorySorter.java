@@ -2,9 +2,7 @@ package com.ksbro.gtceucratesorter.sorting;
 
 import com.gregtechceu.gtceu.api.transfer.item.CustomItemStackHandler;
 
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,22 +11,28 @@ public final class CrateInventorySorter {
 
     private CrateInventorySorter() {}
 
-    public static boolean sort(CustomItemStackHandler inventory) {
-        List<ConsolidatingSortPlan.Entry<ItemStack>> input = new ArrayList<>();
+    public static boolean sort(CustomItemStackHandler inventory, int[] requestedOrder) {
+        boolean[] occupiedSlots = new boolean[inventory.getSlots()];
         for (int slot = 0; slot < inventory.getSlots(); slot++) {
-            ItemStack stack = inventory.getStackInSlot(slot);
-            if (!stack.isEmpty()) {
-                ItemStack copy = stack.copy();
-                input.add(new ConsolidatingSortPlan.Entry<>(
-                        copy,
-                        copy.getCount(),
-                        copy.getMaxStackSize(),
-                        registryName(copy),
-                        tagValue(copy)));
-            }
+            occupiedSlots[slot] = !inventory.getStackInSlot(slot).isEmpty();
+        }
+        if (!SlotOrderValidator.isCompletePermutation(requestedOrder, occupiedSlots)) {
+            return false;
         }
 
-        List<ConsolidatingSortPlan.Entry<ItemStack>> packed = ConsolidatingSortPlan.create(
+        List<ConsolidatingSortPlan.Entry<ItemStack>> input = new ArrayList<>();
+        for (int slot : requestedOrder) {
+            ItemStack stack = inventory.getStackInSlot(slot);
+            ItemStack copy = stack.copy();
+            input.add(new ConsolidatingSortPlan.Entry<>(
+                    copy,
+                    copy.getCount(),
+                    copy.getMaxStackSize(),
+                    "",
+                    ""));
+        }
+
+        List<ConsolidatingSortPlan.Entry<ItemStack>> packed = ConsolidatingSortPlan.createPresorted(
                 input,
                 inventory.getSlots(),
                 inventory::getSlotLimit,
@@ -69,14 +73,5 @@ public final class CrateInventorySorter {
             }
         }
         return true;
-    }
-
-    private static String registryName(ItemStack stack) {
-        ResourceLocation name = ForgeRegistries.ITEMS.getKey(stack.getItem());
-        return name == null ? "" : name.toString();
-    }
-
-    private static String tagValue(ItemStack stack) {
-        return stack.hasTag() ? stack.getTag().toString() : "";
     }
 }

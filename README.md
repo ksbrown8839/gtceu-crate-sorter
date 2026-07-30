@@ -11,16 +11,19 @@ does not enable sorting in other LDLib or GTCEu machine inventories.
 - GregTech CEu Modern 7.5.1
 - Arclight `1.20.1-1.0.6-SNAPSHOT-6de9fec` (Forge 47.4.18)
 
-The mod must be installed on both the client and the server. Inventory
-Profiles Next is not required; when it is present, its existing LDLib
-integration exclusion can remain unchanged.
+The mod must be installed on both the client and the server. When Inventory
+Profiles Next is present, crate sorting uses its `@default` item rule so the
+result matches ordinary chests. IPN remains optional; without it, the mod
+falls back to vanilla creative-tab order. The existing LDLib integration
+exclusion can remain unchanged.
 
 ## Usage
 
 Open any GTCEu crate and middle-click one of the crate's storage slots. The
-server consolidates compatible partial stacks and orders the remaining stacks
-by item registry ID, followed by item NBT. Middle-clicking the player inventory
-or another GTCEu machine is ignored.
+client determines the same item order Inventory Profiles Next uses for normal
+containers. The server validates that order, consolidates compatible partial
+stacks, and applies it to the crate. Middle-clicking the player inventory or
+another GTCEu machine is ignored.
 
 Sorting is rejected unless the same crate menu is still open, the carried
 cursor stack is empty, the player is within eight blocks, and the block entity

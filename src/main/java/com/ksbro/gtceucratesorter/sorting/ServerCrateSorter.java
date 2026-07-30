@@ -14,7 +14,7 @@ public final class ServerCrateSorter {
 
     private ServerCrateSorter() {}
 
-    public static void handle(ServerPlayer player, int containerId, BlockPos expectedPos) {
+    public static void handle(ServerPlayer player, int containerId, BlockPos expectedPos, int[] slotOrder) {
         if (player.containerMenu.containerId != containerId ||
                 !player.containerMenu.stillValid(player) ||
                 !player.containerMenu.getCarried().isEmpty() ||
@@ -34,6 +34,6 @@ public final class ServerCrateSorter {
             return;
         }
 
-        CrateInventorySorter.sort(crate.inventory.storage);
+        CrateInventorySorter.sort(crate.inventory.storage, slotOrder);
     }
 }
