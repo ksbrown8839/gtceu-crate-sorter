@@ -1,0 +1,18 @@
+{
+  "tooltip.gtceu_crate_sorter.crafting_station.set_preferred": "Right-click: prefer; Shift-right-click: filter",
+  "tooltip.gtceu_crate_sorter.crafting_station.clear_preferred": "Preferred; right-click: clear; Shift-right-click: filter",
+  "gui.gtceu_crate_sorter.crafting_station.filter_title": "Routing Filter",
+  "gui.gtceu_crate_sorter.crafting_station.filter.unrestricted": "Unrestricted",
+  "gui.gtceu_crate_sorter.crafting_station.filter.whitelist": "Whitelist",
+  "gui.gtceu_crate_sorter.crafting_station.filter.blacklist": "Blacklist",
+  "gui.gtceu_crate_sorter.crafting_station.filter.match_contents": "Match Contents",
+  "gui.gtceu_crate_sorter.crafting_station.filter.tools_and_equipment": "Tools & Equipment",
+  "gui.gtceu_crate_sorter.crafting_station.filtered_items": "Filtered Items",
+  "tooltip.gtceu_crate_sorter.crafting_station.filter.unrestricted": "Normal routing; no filter is applied",
+  "tooltip.gtceu_crate_sorter.crafting_station.filter.whitelist": "Only listed item types route here",
+  "tooltip.gtceu_crate_sorter.crafting_station.filter.blacklist": "Listed item types do not route here",
+  "tooltip.gtceu_crate_sorter.crafting_station.filter.match_contents": "Only item types already present route here",
+  "tooltip.gtceu_crate_sorter.crafting_station.filter.tools_and_equipment": "Non-stackable tools and equipment route here",
+  "tooltip.gtceu_crate_sorter.crafting_station.filter.filtered_item": "Left-click adds the held item; right-click removes it",
+  "tooltip.gtceu_crate_sorter.crafting_station.filtered_tab": "Filter: %s"
+}
